@@ -28,3 +28,9 @@ class Piezas:
         return f'<div class="clave"><h4>En el aula de Primaria</h4>{"".join(f"<p>{x}</p>" for x in paras)}'+s.ctx.reg(sec,'pregunta',re.sub(r'^(¿?)(.)',lambda m:m[1]+m[2].upper(),html.unescape(t[k:].strip())),f'<p id="@ID">{preg}</p>')+'</div>'
     def acti(s,sec,t,h): return s.ctx.reg(sec,'acti',t,f'<div id="@ID"></div>')+h
     def web(s,b,u): return f'<li><h4>{s.rich(b[0],False)}</h4><p class="cita">{s.rich(b[1])}</p><p><a href="{html.escape(u)}" target="_blank" rel="noopener">{s.rich(b[2],False)}</a></p></li>'
+    def paso(s,*pn): return re.sub(r'^(<strong>)?[0-9](</strong>)?\s*','',s.J(*pn))      # quita el número pegado al texto
+    def ficha(s,sec,t,h): return s.ctx.reg(sec,'imprimir',t,f'<div class="fi" id="@ID"><div class="bh"><h4>{t} (para imprimir)</h4><button class="cp" data-pf>Imprimir ficha</button></div><div class="fp">{h}</div></div>')
+    def tab(s,rows,cab=0,c=''):   # tabla simple; cab = filas de cabecera; primera columna, rótulo
+        f=lambda i,r:'<tr>'+''.join(f'<th scope="{"col" if i<cab else "row"}">{x}</th>' if i<cab or j==0 else f'<td>{x}</td>' for j,x in enumerate(r))+'</tr>'
+        return f'<div class="tr"><table class="{c}">'+''.join(f(i,r) for i,r in enumerate(rows))+'</table></div>'
+    def fases(s,sec,t,its): return s.ctx.reg(sec,'pasos',t,'<ol class="fases" id="@ID">'+''.join(f'<li><h4>{a}{f"<small>{b}</small>" if b else ""}</h4>{h}</li>' for a,b,h in its)+'</ol>')

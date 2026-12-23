@@ -94,11 +94,12 @@ document.addEventListener('click',e=>{const c=q=>e.target.closest(q);let b;
  else if(b=c('[data-clear]')){const k=b.closest('.check');$$('input',k).forEach(x=>x.checked=false);delete G.listas[act.id+'/'+k.id];save()}
  else if(b=c('[data-k]')){fk=b.dataset.k;M.innerHTML=aula();$(`[data-k=${fk}]`).focus()}
  else if(c('[data-print]'))print();
+ else if(b=c('[data-pf]')){let d=$('#imp');if(!d){d=document.createElement('div');d.id='imp';document.body.append(d)}const f=b.closest('.fi');d.innerHTML='<h1>'+E(D.it.find(i=>i.s===act.id&&i.a===f.id).t)+'</h1>'+$('.fp',f).innerHTML;d.dataset.m=act.m;document.body.classList.add('solo');print()}
  else if(c('[data-exp]')){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(G,null,1)],{type:'application/json'}));a.download='notas-ctrl-alt-futuro.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
  else if(c('[data-imp]'))$('#fich').click()});
 document.addEventListener('change',async e=>{const k=e.target.closest('.check');if(k&&act){G.listas[act.id+'/'+k.id]=$$('input',k).flatMap((x,i)=>x.checked?[i]:[]);save()}
  if(e.target.id==='fich'){try{const j=JSON.parse(await e.target.files[0].text());if(!j||typeof j.notas!=='object')throw 0;for(const c of['leido','fav','listas'])Object.assign(G[c],j[c]);for(const[i,t]of Object.entries(j.notas))if(typeof t==='string'&&t!==G.notas[i])G.notas[i]=G.notas[i]?G.notas[i]+'\n\n'+t:t;save();ruta();di('Copia cargada y sumada a lo que tenías')}catch(x){di('Ese archivo no es una copia de esta web')}}});
 document.addEventListener('input',e=>{if(e.target.id==='nota'&&act){const v=e.target.value;v.trim()?G.notas[act.id]=v:delete G.notas[act.id];save()}});
-addEventListener('hashchange',ruta);ruta();if(!guarda)di('Este navegador no deja guardar datos: el progreso se perderá al cerrar.');
+addEventListener('afterprint',()=>document.body.classList.remove('solo'));addEventListener('hashchange',ruta);ruta();if(!guarda)di('Este navegador no deja guardar datos: el progreso se perderá al cerrar.');
 (window.requestIdleCallback||setTimeout)(()=>busca('zz'));
 })();

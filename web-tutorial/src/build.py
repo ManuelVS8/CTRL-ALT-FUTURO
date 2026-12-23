@@ -31,9 +31,9 @@ def rich(b,bold=True):
     return re.sub(r'\s+',' ',o).strip()
 allb=lambda b: all(r[1] for r in runs(b) if r[0].strip())
 # ---------- mayúsculas de rótulos: se recuperan las formas que usa el propio texto
-raw={}; forms=collections.defaultdict(collections.Counter)
+raw={}; NP={}; forms=collections.defaultdict(collections.Counter)
 for f in sorted(glob.glob(D+'Primaria_M?_U?.json')):
-    u='m'+f[-9]+'u'+f[-6]; raw[u]=[b for b in json.load(open(f)) if not b.get('img')]
+    u='m'+f[-9]+'u'+f[-6]; _a=json.load(open(f)); NP[u]=max(b['p'] for b in _a); raw[u]=[b for b in _a if not b.get('img')]
     for b in raw[u]:
         t=txt(b)
         if t.upper()==t: continue
@@ -64,7 +64,7 @@ def corta(u):
         k=ord('b')
         while s['id'] in ids: s['id']=f"{u}-{s['num']}{chr(k)}"; k+=1
         ids.add(s['id']); s['lv']=1 if s['num'][0]=='A' else s['num'].count('.')+1
-        s['p1']=max(s['p0'],secs[i+1]['p0']-1) if i+1<len(secs) else max([b['p'] for b in s['b']]+[s['p0']])
+        s['p1']=max(s['p0'],secs[i+1]['p0']-1) if i+1<len(secs) else NP[u]
         # el recuadro «Apartados que encontrarás» se sustituye por el índice navegable
         o=[];skip=False
         for b in s['b']:
