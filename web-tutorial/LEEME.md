@@ -5,3 +5,4 @@
 - `NOTAS` en `build.py`: defectos del propio PDF que se avisan al lector.
 - Identificadores de apartado (`m1u1-1.3`) y de bloque (`b1`): no cambiarlos, las notas y marcas del docente dependen de ellos.
 - `build.py` avisa si se pierde algún bloque de texto. Avisos esperables: rótulos «INTRODUCCIÓN», «PASO n», «REFERENCIAS».
+- En este repositorio, la web generada está en la raíz como `index.html` (la publica GitHub Pages). Tras regenerarla, copia ahí `ctrl-alt-futuro.html`.
