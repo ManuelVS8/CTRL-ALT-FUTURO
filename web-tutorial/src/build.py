@@ -170,7 +170,7 @@ for u in UNI:
     norm=lambda x:re.sub(r'\W+','',html.unescape(re.sub('<.*?>','',x))).lower()
     for s in ss:
         N=norm(s['h'])
-        miss=[txt(b) for b in s['b'] if norm(txt(b)) and norm(txt(b)) not in N and not txt(b).startswith(('MARCA','Fuente: imagen'))]
+        miss=[txt(b) for b in s['b'] if norm(txt(b)) and norm(re.sub(r'^\d+\. ','',txt(b))) not in N and not txt(b).startswith(('MARCA','Fuente: imagen'))]
         if miss: print('AVISO',s['id'],len(miss),[x[:60] for x in miss[:6]])
 data=dict(mod=[dict(n=k,t=v) for k,v in MOD.items()],uni=UN,sec=SEC,it=ctx.items)
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
