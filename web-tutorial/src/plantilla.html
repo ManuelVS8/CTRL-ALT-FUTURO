@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ctrl + Alt + Futuro</title>
+<style>/*FUENTES*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="barra"><button id="abre" aria-expanded="false" aria-controls="lado">Índice</button><a href="#/" class="marca">Ctrl + Alt + Futuro</a><button data-buscar>Buscar</button></header>
+<div class="velo" hidden></div>
+<nav id="lado" aria-label="Índice del curso">
+<a href="#/" class="marca">Ctrl + Alt + Futuro</a>
+<button class="busca" data-buscar><span>Buscar en el curso</span><kbd>Ctrl K</kbd></button>
+<ul class="atajos"><li><a href="#/indice">Índice completo</a></li><li><a href="#/aula">Caja de aula</a></li><li><a href="#/mio">Favoritos y notas</a></li></ul>
+<div id="arbol"></div>
+</nav>
+<main id="contenido" tabindex="-1"></main>
+<dialog id="buscador" aria-label="Buscar en el curso">
+<form method="dialog"><input id="q" type="search" placeholder="Concepto, actividad, norma, herramienta…" autocomplete="off" spellcheck="false" aria-label="Qué buscas" aria-controls="res"><button>Cerrar</button></form>
+<div class="filtros" role="group" aria-label="Filtrar por módulo"></div>
+<p id="cuantos" aria-live="polite"></p><ol id="res"></ol>
+</dialog>
+<div id="aviso" role="status"></div>
+<script type="application/json" id="datos">"DATOS"</script>
+<script>/*JS*/</script>
+</body>
+</html>
